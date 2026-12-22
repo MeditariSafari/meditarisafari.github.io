@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<title>A Deeper Dave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Playfair+Display:ital,wght@1,400;1,900&family=Inter:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: one narrow reading column at first light; every tradition folds shut so the morning reads as a list of doors. */
+:root {
+  --bg: #eef1f3;
+  --surface: #f8f9fa;
+  --fg: #1d2530;
+  --muted: #5b6672;
+  --question: #3d5f7c;
+  --rule: #d3d9de;
+  --accent: #8a5a12;
+  --accent-soft: #efe2cc;
+  --mass-bg: #dde6ee;
+  --group-bg: #ebd6b4;
+  --sources-bg: #dbe9d5;
+  --trad-bg: #d3e6dc;
+  --news-bg: #dbe8d2;
+  --mcc-bg: #e6e8cc;
+  --five-bg: #f6ead8;
+  --voices-bg: #d6e4e6;
+  --history-bg: #e4dccd;
+  --panel-bg: #e0e4e1;
+  --warn: #b3261e;
+  --alert-bg: #a8201a;
+  --theme-bg: #d3e0e6;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --label: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171d; --surface: #1a2028; --fg: #e3e7eb; --muted: #9aa4ae; --question: #9fbdd6; --rule: #2c343e;
+    --accent: #e0b062; --accent-soft: #3a2f1f; --mass-bg: #263340; --group-bg: #42331d; --sources-bg: #253a2a; --trad-bg: #22382f; --news-bg: #273a28; --mcc-bg: #34371f; --five-bg: #3a2f22; --voices-bg: #22363a; --history-bg: #3a342a; --panel-bg: #1b2126; --warn: #ff8a80; --alert-bg: #9c1f19; --theme-bg: #22343b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171d; --surface: #1a2028; --fg: #e3e7eb; --muted: #9aa4ae; --question: #9fbdd6; --rule: #2c343e;
+  --accent: #e0b062; --accent-soft: #3a2f1f; --mass-bg: #263340; --group-bg: #42331d; --sources-bg: #253a2a; --trad-bg: #22382f; --news-bg: #273a28; --mcc-bg: #34371f; --five-bg: #3a2f22; --voices-bg: #22363a; --history-bg: #3a342a; --panel-bg: #1b2126; --warn: #ff8a80; --alert-bg: #9c1f19; --theme-bg: #22343b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { font-size: 82%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 13.9px; line-height: 1.6; }
+.wrap { max-width: 40rem; margin: 0 auto; padding-inline: 18px; padding-block: 2.2rem 3rem; display: flex; flex-direction: column; gap: 0.9rem; }
+header { display: flex; flex-direction: column; gap: 0.35rem; padding-bottom: 0.6rem; }
+.kicker { font-family: var(--label); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.45rem, 4.6vw, 1.95rem); line-height: 1.2; margin: 0; text-wrap: balance; }
+.masthead { display: flex; flex-direction: column; gap: 0.35rem; background: var(--accent-soft); padding: 1.1rem 1.1rem 1rem; margin-bottom: 0.3rem; border-radius: 10px 10px 0 0; border-bottom: 6px solid var(--fg); }
+.epigraph { display: flex; flex-direction: column; gap: 0.2rem; padding-bottom: 1rem; margin-bottom: 0.4rem; border-bottom: 3px solid var(--fg); }
+.attrib { font-family: var(--label); font-size: 0.85rem; letter-spacing: 0.06em; color: var(--muted); padding-left: 1rem; }
+.sub-h { font-family: var(--label); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0.6rem 0 0.5rem; }
+.corner-date { font-weight: 700; align-self: flex-end; font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.05em; color: var(--muted); margin-bottom: -0.2rem; }
+.date { color: var(--question); font-size: 1rem; }
+.turn { font-family: var(--display); font-style: italic; font-size: 1.05rem; line-height: 1.45; margin: 0.4rem 0 0; color: var(--accent); text-wrap: balance; }
+.intro { font-family: var(--display); font-style: italic; font-size: 1.18rem; line-height: 1.45; margin: 0.4rem 0 0.2rem; max-width: 34rem; text-wrap: pretty; }
+.tools { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tools button { font-family: var(--label); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; background: none; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; }
+.tools button:hover { color: var(--fg); border-color: var(--muted); }
+details.sec { border-top: 1px solid var(--rule); }
+details.sec > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; padding: 0.95rem 2rem 0.95rem 0; position: relative; }
+details summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: "+"; position: absolute; right: 0.2rem; top: 0.8rem; font-family: var(--label); font-size: 1.35rem; color: var(--accent); transition: transform .2s; }
+details.sec[open] > summary::after { transform: rotate(45deg); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.topline { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.4rem; }
+.topline .disclaimer { margin: 0; }
+.top-brand { font-family: var(--display); font-weight: 700; font-style: italic; font-size: 0.8rem; color: var(--warn); white-space: nowrap; }
+.disclaimer { margin: 0 0 0.4rem; text-align: left; font-family: var(--label); font-size: 0.66rem; font-weight: 600; color: var(--warn); }
+.mass-box { background: var(--mass-bg); border-radius: 8px; padding: 0.9rem 1rem; margin: 0.9rem 0; font-size: 1rem; }
+.mass-summary { display: block; margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 8px; background: var(--alert-bg); color: #fff; font-family: 'Playfair Display', var(--display); font-style: italic; font-weight: 900; font-size: 1.2rem; line-height: 1.3; }
+.mass-refs { display: block; font-family: var(--display); font-style: italic; color: var(--accent); }
+.wiki-link { font-family: var(--label); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.05rem 0.5rem; }
+.src-home { align-self: flex-start; margin-top: 0.3rem; display: inline-block; }
+.wiki-link:hover { text-decoration: underline; }
+.mass-refs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0; }
+details.ref { display: inline-block; }
+details.ref > summary { list-style: none; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+details.ref > summary::-webkit-details-marker { display: none; }
+details.ref > summary::after { content: " ▾"; font-style: normal; font-size: 0.8em; }
+details.ref[open] { flex-basis: 100%; }
+details.ref[open] > summary::after { content: " ▴"; }
+.ref-pop { display: block; margin: 0.35rem 0 0.5rem; padding: 0.6rem 0.75rem; border-left: 3px solid var(--alert-bg); background: var(--panel-bg); border-radius: 4px; font-style: normal; color: var(--fg); font-family: var(--body, inherit); }
+.ref-about { display: block; margin-bottom: 0.4rem; }
+.ref-read { font-weight: 600; color: var(--alert-bg) !important; text-decoration: none !important; }
+.ref-sep { white-space: pre; }
+details.ref[open] + .ref-sep { display: none; }
+.mass-refs a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.red-a { color: var(--warn); }
+li.has-thumb { overflow: hidden; }
+img.vw-thumb { float: left; width: 46px; height: 46px; object-fit: cover; object-position: center 20%; border-radius: 50%; margin: 0.15rem 0.6rem 0.3rem 0; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--rule); }
+details.sec.sec-five { border-top: 2px solid var(--fg); padding-top: 0.9rem; margin-bottom: 0.6rem; }
+details.sec.sec-five > summary { padding: 0.9rem 2.6rem 0.9rem 1rem; background: var(--five-bg); border-radius: 8px; }
+details.sec.sec-five > summary .sec-title { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+details.sec.sec-five > .sec-body { background: var(--five-bg); border-radius: 0 0 8px 8px; padding: 0.2rem 1rem 0.8rem; margin-top: -6px; }
+ul.dive-keys { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 1.2em; font-weight: 500; color: #111; margin: 0 0 1.3rem; padding: 1rem 1.1rem 1rem 2.1rem; background: #fff6c9; border-left: 5px solid var(--alert-bg); border-radius: 8px; line-height: 1.5; }
+ul.dive-keys li { margin: 0.4rem 0 0.8rem; }
+ul.dive-keys strong { font-weight: 800; color: var(--alert-bg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) ul.dive-keys { background: #3a3418; color: #fff; } }
+:root[data-theme="dark"] ul.dive-keys { background: #3a3418; color: #fff; }
+.masthead-tag { align-self: flex-start; margin-top: 0.2rem; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 0.95rem; color: var(--fg); }
+.masthead-tag strong { font-weight: 600; }
+.church-tag { display: inline-block; background: var(--alert-bg); color: #fff; border-radius: 6px; padding: 0.15rem 0.6rem; }
+.church-tag strong { font-style: normal; }
+.mass-date { display: block; font-family: 'Playfair Display', var(--display); font-style: italic; font-weight: 400; font-size: 1.1rem; color: var(--muted); margin: -0.15rem 0 0.45rem; }
+.mass-label { display: block; font-family: var(--display); font-weight: 600; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.35rem; }
+.sec-title { font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+/* Red boxes: clean upright sans in pure white (Johnny, 2026-10-05). */
+.mass-summary, .church-tag, .church-tag * { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-style: normal !important; color: #ffffff !important; }
+.mass-summary { font-weight: 700 !important; font-size: 1.12rem !important; line-height: 1.4 !important; letter-spacing: -0.005em; }
+.church-tag { font-weight: 500; font-size: 0.95rem; }
+.church-tag strong { font-weight: 700; }
+.sec-lead > summary .sec-title { font-family: var(--display); font-weight: 600; font-size: clamp(1.45rem, 4.6vw, 1.95rem); line-height: 1.2; color: var(--fg); text-transform: none; letter-spacing: 0; }
+details.sec.sec-lead > summary { padding: 1.1rem 2.6rem 1.1rem 1rem; background: var(--theme-bg); border-radius: 8px; }
+details.sec.sec-lead > summary::after { right: 1rem; top: 1rem; }
+details.sec.sec-five > summary::after { right: 1rem; top: 0.85rem; }
+details.sec.sec-group > summary { padding: 1.1rem 2.6rem 1.1rem 1rem; background: var(--sources-bg); border-radius: 8px; }
+details.sec.sec-group > summary::after { right: 1rem; top: 1rem; }
+details.sec-group { border-top: none; margin-top: 0.6rem; }
+details.sec-sources, details.sec-thread, details.sec-voices, details.sec-history { margin-top: 1rem; }
+details.sec.sec-group > summary { background: var(--trad-bg); }
+details.sec.sec-thread > summary { background: var(--news-bg); }
+details.sec.sec-sources > summary { background: var(--mcc-bg); }
+details.sec.sec-voices > summary { background: var(--voices-bg); }
+details.sec.sec-history > summary { background: var(--history-bg); }
+.sec-group > summary .sec-title { font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.lower-panel { background: var(--panel-bg); border-radius: 12px; padding: 0.4rem 0.8rem 0.8rem; margin-top: 1rem; }
+.group-body { padding-left: 0.9rem; border-left: 2px solid var(--rule); }
+.group-body > details.sec:first-child { border-top: none; }
+.dive-preview { flex-basis: 100%; font-size: 0.95rem; line-height: 1.5; color: var(--muted); max-height: 4.5em; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent); mask-image: linear-gradient(to bottom, #000 25%, transparent); }
+details[open] > summary > .dive-preview { display: none; }
+details.sec-lead > .sec-body { font-size: 0.92em; }
+details.sec-lead { border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); padding: 0.9rem 0; margin-bottom: 0.6rem; }
+.sec-lead > summary .sec-sub { flex-basis: 100%; font-family: var(--display); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+.sec-sub { font-family: var(--label); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.sec-body { padding-bottom: 1.1rem; min-width: 0; }
+.sec-body p { margin: 0 0 0.8rem; }
+.sec-body ul { margin: 0 0 0.8rem; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.sec-theme { background: var(--accent-soft); border-top: none !important; border-radius: 10px; padding-inline: 1rem; }
+.sec-theme > summary { flex-direction: column; align-items: flex-start !important; gap: 0.1rem !important; }
+.sec-label { font-family: var(--label); font-weight: 600; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.sec-theme .sec-title { font-size: 1.5rem; }
+.sub-drop { border-bottom: 1px dashed var(--rule); margin-bottom: 0.4rem; }
+.sub-drop > summary { list-style: none; cursor: pointer; position: relative; padding: 0.4rem 1.6rem 0.5rem 0; margin: 0; }
+.sub-drop > summary::after { content: "+"; position: absolute; right: 0.2rem; top: 0.15rem; font-size: 1.1rem; color: var(--accent); transition: transform .2s; }
+.sub-drop[open] > summary::after { transform: rotate(45deg); }
+.src { border-top: 1px dashed var(--rule); }
+.src:first-of-type { border-top: none; }
+.src > summary, .src-flat { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.8rem 1fr; gap: 0.6rem; padding: 0.7rem 0; }
+.src-flat { cursor: default; }
+.src-n { font-family: var(--label); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+.src-head { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.src-name { font-weight: 600; }
+.src-meta { font-family: var(--label); font-size: 0.82rem; color: var(--muted); }
+.src-gist, .src-flat-text { color: var(--muted); font-size: 0.97rem; }
+.src[open] .src-gist { color: var(--fg); }
+.src-body { padding: 0 0 0.6rem 2.4rem; }
+a { color: var(--accent); text-underline-offset: 2px; }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem; color: var(--muted); }
+.foot-label { font-family: var(--label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.75rem; margin-right: 0.3rem; }
+.links { overflow-wrap: anywhere; margin: 0; }
+.note { margin: 0; font-style: italic; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Deeper Daive header as a red box with white Inter lettering (live page edit, 2026-10-05). */
+details.sec.sec-lead > summary { background: var(--alert-bg) !important; }
+details.sec.sec-lead > summary .sec-title, details.sec.sec-lead > summary .sec-title .red-a { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; color: #ffffff !important; }
+/* On the red Deeper Dave box, red letters would vanish, so its A's and I's show in gold (2026-10-15). */
+details.sec.sec-lead > summary .sec-title .red-a { color: #ffd54f !important; }
+details.sec.sec-lead > summary .dive-preview { color: rgba(255,255,255,0.85); }
+details.sec.sec-lead > summary::after { color: #ffffff; }
+a.mass-summary-link { text-decoration: none !important; }
+a.mass-summary-link:hover { filter: brightness(1.08); }
+.summary-credit { display: block; margin-top: 0.5rem; font-weight: 500; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 2px; }
+.box-date { position: absolute; top: 0.3rem; right: 0.9rem; font-family: 'Inter', system-ui, sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); white-space: nowrap; }
+details.sec-five > summary, details.sec-lead > summary, details.sec-group > summary { padding-top: 1.35rem !important; }
+details.sec-five > summary::after, details.sec-lead > summary::after, details.sec-group > summary::after { top: 1.3rem !important; }
+details.sec.sec-lead > summary .box-date { color: rgba(255,255,255,0.85); }
+.mass-box { position: relative; padding-top: 1.4rem !important; }
+</style>
+<div class="wrap">
+  <header>
+    <div class="topline"><p class="disclaimer">This site and its name are under constant renovation.</p><span class="top-brand">The Meditari Safari</span></div>
+  <div class="masthead">
+      <span class="corner-date">Tuesday, December 22, 2026</span>
+      <h1><span class="red-a">A</span> DEEPER D<span class="red-a">A</span>VE</h1>
+      <span class="masthead-tag"><strong>An exploration of human wisdom starting with today's lectionary.</strong></span>
+    </div>
+    <div class="tools"><button type="button" id="open-all">Open all</button><button type="button" id="close-all">Close all</button></div>
+  </header>
+  <div class="mass-box"><span class="box-date">December 22nd, 2026</span><span class="mass-refs"><details class="ref"><summary>Psalm 96</summary><div class="ref-pop"><span class="ref-about"><strong>Old Testament</strong>, one of the "enthronement psalms" (93–99) celebrating the Lord as king of all the earth.</span><a class="ref-read" href="https://www.biblegateway.com/passage/?search=Psalm+96&amp;version=NRSVUE" target="_blank" rel="noopener">Read the passage ↗</a></div></details><span class="ref-sep"> · </span><details class="ref"><summary>Zephaniah 3:8–13</summary><div class="ref-pop"><span class="ref-about"><strong>Old Testament</strong>, the Book of Zephaniah, a prophet in the time of King Josiah. After judgment, a promise of a humble remnant.</span><a class="ref-read" href="https://www.biblegateway.com/passage/?search=Zephaniah+3%3A8-13&amp;version=NRSVUE" target="_blank" rel="noopener">Read the passage ↗</a></div></details><span class="ref-sep"> · </span><details class="ref"><summary>Romans 10:5–13</summary><div class="ref-pop"><span class="ref-about"><strong>New Testament</strong>, Paul's Letter to the Romans. Faith as a word near at hand, open to everyone.</span><a class="ref-read" href="https://www.biblegateway.com/passage/?search=Romans+10%3A5-13&amp;version=NRSVUE" target="_blank" rel="noopener">Read the passage ↗</a></div></details></span><span class="mass-summary">“The whole earth is called to sing a new song; God promises a humble people and pure speech for all nations; Paul says the word is already near, and anyone who calls on God will be saved.”</span></div><details class="sec sec-five" id="five-minute-version"><summary><span class="box-date">December 22nd, 2026</span><span class="sec-title">The f<span class="red-a">i</span>ve-m<span class="red-a">i</span>nute vers<span class="red-a">i</span>on</span></summary><div class="sec-body"><p><strong>The readings:</strong> Psalm 96 calls the whole earth to "sing to the Lord a new song," to "Declare his glory among the nations," because "the Lord made the heavens," while the nations' gods are idols. The trees, the sea, the fields all rejoice, "for he is coming to judge the earth." Zephaniah, after warning of judgment, promises that God will change the speech of the peoples so that all of them can call on the Lord together. God will take away the proud and leave a humble, lowly people who trust in God's name and tell no lies (paraphrased). Paul, quoting Deuteronomy, says you don't have to climb to heaven or go down to the deep: the word is near you, on your lips and in your heart. There is no distinction; whoever calls on the Lord will be saved (paraphrased).</p>
+<p><strong>What it means:</strong> The new song isn't for the powerful or the perfect. It's for everyone, every nation, the humble and lowly, anyone who calls. And the word isn't far off; it's already in your mouth.</p>
+<p><strong>Across the traditions:</strong> the same truth, in other words.</p>
+<ul><li><strong>Judaism:</strong> Psalm 96 is sung every Friday night in Kabbalat Shabbat.</li><li><strong>Islam:</strong> The Qur'an says God is closer than your jugular vein (Surah Qaf 50:16, paraphrased).</li><li><strong>Hinduism:</strong> In <em>kirtan</em>, singing God's names together is itself a path to God, open to all.</li><li><strong>Stoicism:</strong> Marcus Aurelius saw the whole universe as one city of gods and humans (paraphrased).</li></ul>
+<p><strong>Carry it today:</strong> What new song does God want to hear from you?</p></div></details><details class="sec sec-lead" id="today-s-theme-in-christianity"><summary><span class="box-date">December 22nd, 2026</span><span class="sec-title"><span class="red-a">A</span> DEEPER D<span class="red-a">A</span>VE</span><span class="dive-preview">A new song: The psalm's call. Among the nations: No one left out. Pure speech: Zephaniah's promise. Humble and lowly: The remnant. The word is near: Paul's good news. Yesterday, Hannah poured out her soul in silence. Today, the whole earth is invited to sing. 1. A New Song "O sing to the Lord a new song;" "For great is</span></summary><div class="sec-body"><details class="sub-drop"><summary class="sub-h">Today's readings</summary><div class="sub-drop-body"><ul><li><strong>Protestant (RCL):</strong> Psalm 96 · Zephaniah 3:8–13 · Romans 10:5–13. The psalm: "O sing to the Lord a new song;" "Declare his glory among the nations," "For great is the Lord and greatly to be praised;" "Worship the Lord in holy splendor;" "Say among the nations, "The Lord is king!" "Let the heavens be glad, and let the earth rejoice;" "for he is coming to judge the earth." Zephaniah promises that God will purify the speech of the peoples so all can call on the Lord, and will leave in Jerusalem a humble, lowly people who seek refuge in God's name (paraphrased). Paul says the word is near you, on your lips and in your heart, and there is no distinction between Jew and Greek: everyone who calls on the name of the Lord will be saved (paraphrased).</li><li><strong>Catholic:</strong> <strong>December 22</strong>, antiphon <strong>O Rex Gentium</strong>. 1 Samuel 1:24–28 (Hannah brings the young Samuel to the Lord) · 1 Samuel 2 (Hannah's song: "My heart exults in the Lord, my Savior.") · Luke 1:46–56 (the Magnificat). Gospel acclamation: "O King of all nations and keystone of the Church: come and save man, whom you formed from the dust!"</li><li><strong>Episcopal:</strong> (couldn't confirm today; the Morning Prayer site's December pages aren't loading.)</li><li><strong>Orthodox:</strong> <strong>Forefeast of the Nativity.</strong> Great Martyr Anastasia, "Deliverer from Poisons," and her teacher Martyr Chrysogonos (about 304). Hebrews 9:8–10, 15–23 · Mark 10:2–12.</li><li><strong>Divine Office:</strong> December 22. Morning Prayer: Psalm 101 ("The Lord will come out from his holy place: he will come to save his people."), the Canticle of Daniel 3 ("Open the gates, for God is with us. Alleluia."), Psalm 144 ("Let us know your way on earth, Lord: let all the peoples know your saving power."). Benedictus antiphon: "When the voice of your greeting came to my ears, the babe in my womb leapt for joy." Tonight's Magnificat antiphon: "O King whom all the peoples desire, you are the cornerstone which makes all one. O come and save man, whom you made from clay."</li><li><strong>Rosary:</strong> Sorrowful Mysteries (Tuesday).</li><li><strong>Moravian Watchword:</strong> Psalm 115:14, "May the LORD give you increase, both you and your children." · Doctrinal Text: Luke 1:42, "Elizabeth exclaimed with a loud cry, "Blessed are you among women, and blessed is the fruit of your womb.""</li><li>Tuesday of the Fourth Week of Advent (Year B), the sixth O Antiphon. Tomorrow's RCL readings: Psalm 96 · Zephaniah 3:14–20 · Romans 13:11–14 (per an undated copy of the reading-plan page; Zephaniah's song of joy, and "the night is far gone").</li></ul></div></details><h3 class="sub-h">The theme</h3><ul class="dive-keys"><li><strong>A new song:</strong> The psalm's call.</li><li><strong>Among the nations:</strong> No one left out.</li><li><strong>Pure speech:</strong> Zephaniah's promise.</li><li><strong>Humble and lowly:</strong> The remnant.</li><li><strong>The word is near:</strong> Paul's good news.</li></ul>
+<p>Yesterday, Hannah poured out her soul in silence. Today, the whole earth is invited to sing.</p>
+<p><strong>1. A New Song</strong></p>
+<p>"O sing to the Lord a new song;" "For great is the Lord and greatly to be praised;"</p>
+<ul><li><strong>New, not old:</strong> Every generation sings God's goodness in its own words.</li><li><strong>Hannah's song:</strong> Today's Catholic Mass sings Hannah's own song of praise.</li></ul>
+<p><strong>2. Among the Nations</strong></p>
+<p>"Declare his glory among the nations," "Say among the nations, "The Lord is king!"</p>
+<ul><li><strong>Everyone:</strong> The psalm's audience is the whole earth.</li><li><strong>All creation:</strong> "Let the heavens be glad, and let the earth rejoice;"</li></ul>
+<p><strong>3. Pure Speech</strong></p>
+<p>Zephaniah says God will change the speech of the peoples so that all may call on the Lord's name and serve together (paraphrased).</p>
+<ul><li><strong>Babel reversed:</strong> Scattered languages, gathered praise.</li><li><strong>One shoulder:</strong> Serving God side by side.</li></ul>
+<p><strong>4. Humble and Lowly</strong></p>
+<p>God will remove the proud and leave a humble, lowly people who take refuge in God's name, doing no wrong and speaking no lies (paraphrased).</p>
+<ul><li><strong>The remnant:</strong> Not the strong, but the trusting.</li><li><strong>Mary's song:</strong> "He has brought down the powerful from their thrones" (Luke 1:52), the same reversal.</li></ul>
+<p><strong>5. The Word Is Near</strong></p>
+<p>Paul says the word is near you, on your lips and in your heart; there is no distinction, and everyone who calls on the name of the Lord will be saved (paraphrased).</p><details class="sub-drop sub-christian"><summary class="sub-h">For Christians today</summary><div class="sub-drop-body"><p>The sixth O Antiphon, O King of the nations, and the Orthodox remember St. Anastasia.</p>
+<ul><li><strong>Catholic:</strong> Today's Mass pairs Hannah's song and Mary's Magnificat, mother and echo.</li><li><strong>Orthodox:</strong> St. Anastasia visited Christian prisoners and is called "Deliverer from Poisons" for her healing ministry.</li><li><strong>Protestant and evangelical:</strong> Romans 10:9, believing in your heart and confessing with your lips, is at the center of many altar calls.</li><li><strong>O Rex Gentium:</strong> Tonight's antiphon calls Christ the cornerstone that makes all peoples one.</li></ul>
+<p><strong>Carry it today:</strong> Sing, hum or play one song of praise today, even alone in the car.</p></div></details></div></details><div class="lower-panel"><details class="sec sec-group" id="traditions"><summary><span class="box-date">December 22nd, 2026</span><span class="sec-title">How <span class="red-a">i</span>t rel<span class="red-a">a</span>tes to tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on<span class="red-a">a</span>l rel<span class="red-a">i</span>g<span class="red-a">i</span>ons</span><span class="dive-preview">Jewish Tradition Today's readings through a Jewish lens: a new song. Kabbalat Shabbat: Psalms 95–99, including Psalm 96, open the Friday night service, welcoming the Sabbath. One language: The rabbis read Zephaniah 3:9 as a promise that all peoples will one day serve God together. 12 Tevet 5787. Torah: This week's port</span></summary><div class="sec-body group-body"><details class="sec" id="jewish-tradition"><summary><span class="sec-title">Jew<span class="red-a">i</span>sh Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Judaism" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through a Jewish lens: a new song.</em></p>
+<ul><li><strong>Kabbalat Shabbat:</strong> Psalms 95–99, including Psalm 96, open the Friday night service, welcoming the Sabbath.</li><li><strong>One language:</strong> The rabbis read Zephaniah 3:9 as a promise that all peoples will one day serve God together.</li></ul>
+<p>12 Tevet 5787.</p>
+<ul><li><strong>Torah:</strong> This week's portion is <strong>Vayechi</strong> (Genesis 47:28–50:26), the end of Genesis. All movements read the same portion.</li><li><strong>Daily prayers:</strong> Regular weekday service. Conservative and Reform follow the same.</li><li><strong>Study cycles:</strong> Daf Yomi (one page of Talmud a day, worldwide) begins tractate <strong>Temurah</strong> today, page 2 · Tehillim for the 12th of the month: Psalms 66–68 · Rambam: Laws of Oaths, ch. 11.</li></ul></div></details><details class="sec" id="buddhist-tradition"><summary><span class="sec-title">Buddh<span class="red-a">i</span>st Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Buddhism" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through a Buddhist lens: chanting together.</em></p>
+<ul><li><strong>Chanting:</strong> Buddhist communities chant sutras together, the sound itself a practice of mindfulness.</li><li><strong>Humility:</strong> The Buddha taught that the humble mind is the fertile field for awakening (paraphrased).</li></ul>
+<p>The next uposatha is around December 24 (per the Wat Metta calendar).</p></div></details><details class="sec" id="stoicism"><summary><span class="sec-title">Sto<span class="red-a">i</span>c<span class="red-a">i</span>sm</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Stoicism" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><strong>What is Stoicism?</strong> A philosophy founded by Zeno of Citium around 300 BC in Athens, named for the painted porch (<em>stoa</em>) where he taught. Its most famous teachers are Epictetus, born into slavery; Seneca, a Roman statesman; and the emperor Marcus Aurelius. The Stoics taught that we can't control events, only our judgments and choices. Their four virtues are wisdom, courage, justice and self-control.</p>
+<p>Epictetus said that if he were a nightingale he would sing like a nightingale; since he is a rational being, he must sing hymns to God, and he calls on us to join the same song. (<em>Discourses</em> 1.16, paraphrased.) Even a Stoic heard the call to sing a new song.</p></div></details><details class="sec" id="bah-tradition"><summary><span class="sec-title">B<span class="red-a">a</span>há'í Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Bah%C3%A1%CA%BC%C3%AD_Faith" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through a Bahá'í lens: all nations one.</em></p>
+<ul><li><strong>Unity:</strong> Bahá'u'lláh wrote that the earth is but one country and humankind its citizens (paraphrased).</li><li><strong>Music:</strong> 'Abdu'l-Bahá called music a ladder for the soul (paraphrased).</li></ul>
+<p>11 Masá'il ("Questions") 183 B.E. (B.E. means "Bahá'í Era," counted from 1844.)</p></div></details><details class="sec" id="hindu-jain-tradition"><summary><span class="sec-title">H<span class="red-a">i</span>ndu &amp; J<span class="red-a">a</span><span class="red-a">i</span>n Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Hinduism" target="_blank" rel="noopener">Hindu wiki ↗</a><a class="wiki-link" href="https://en.wikipedia.org/wiki/Jainism" target="_blank" rel="noopener">Jain wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through Hindu and Jain eyes: the name is near.</em></p>
+<ul><li><strong>The Hindu lens:</strong> <em>Nama japa</em>, repeating God's name, is taught as the simplest path, open to anyone in any condition.</li><li><strong>The Jain lens:</strong> The Navkar Mantra honors all the enlightened, naming no single god.</li></ul>
+<p>Today is <strong>Shukla Trayodashi</strong>, the thirteenth day of the waxing moon, turning to <strong>Chaturdashi</strong> in the afternoon (India time), with the moon in <strong>Krittika</strong>, then <strong>Rohini</strong> (per Indian calendars; exact Chicago times couldn't be confirmed). Month: <strong>Margashirsha</strong>. Tomorrow is the full moon, <strong>Datta Jayanti</strong>.</p>
+<p><strong>What the words mean</strong> (all Sanskrit):</p>
+<ul><li><strong>Nama:</strong> "name."</li><li><strong>Japa:</strong> repetition, a prayer said many times.</li><li><strong>Purnima:</strong> full moon.</li></ul></div></details><details class="sec" id="sikh-tradition"><summary><span class="sec-title">S<span class="red-a">i</span>kh Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Sikhism" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through a Sikh lens: kirtan.</em></p>
+<ul><li><strong>Kirtan:</strong> Sikh worship is sung; the Guru Granth Sahib is arranged by musical <em>raags</em>.</li><li><strong>No distinction:</strong> Guru Nanak taught there is no Hindu and no Muslim, only children of the one God (paraphrased).</li></ul>
+<p>Hukamnama (the verse drawn each morning from the Guru Granth Sahib at the Golden Temple and read by Sikhs worldwide): Ang 645, Raag Sorath, Guru Amar Daas Ji: "Those who turn their faces away from the True Guru, suffer in sorrow and bondage." Turning toward the Guru is the way out (paraphrased).</p></div></details><details class="sec" id="islamic-tradition"><summary><span class="sec-title"><span class="red-a">I</span>sl<span class="red-a">a</span>m<span class="red-a">i</span>c Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Islam" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through an Islamic lens: calling on God.</em></p>
+<ul><li><strong>Nearness:</strong> The Qur'an says, when my servants ask about me, I am near; I answer the call of the one who calls (Surah Al-Baqarah 2:186, paraphrased).</li><li><strong>Dhikr:</strong> Remembering God's names aloud or in the heart.</li></ul>
+<p>13 Rajab 1448, counting on from IslamicFinder's date for Sunday (may differ by a day where the moon is sighted locally).</p></div></details></div></details><details class="sec sec-group sec-history" id="historical-context-what-we-know"><summary><span class="box-date">December 22nd, 2026</span><span class="sec-title">H<span class="red-a">i</span>stor<span class="red-a">i</span>c<span class="red-a">a</span>l context: wh<span class="red-a">a</span>t we know</span><span class="dive-preview">The time. Zephaniah prophesied around 640 to 610 BC, under King Josiah. Paul wrote Romans around AD 57. What scholars broadly agree on. Psalm 96 also appears, nearly word for word, in 1 Chronicles 16, sung when the ark came to Jerusalem. What it meant then. Zephaniah's "remnant" were the survivors after judgment who wo</span></summary><div class="sec-body"><p><strong>The time.</strong> Zephaniah prophesied around 640 to 610 BC, under King Josiah. Paul wrote Romans around AD 57.</p>
+<p><strong>What scholars broadly agree on.</strong> Psalm 96 also appears, nearly word for word, in 1 Chronicles 16, sung when the ark came to Jerusalem.</p>
+<p><strong>What it meant then.</strong> Zephaniah's "remnant" were the survivors after judgment who would carry on Israel's faith.</p>
+<p><strong>Romans 10.</strong> Paul reinterprets Deuteronomy 30:11–14, where the "word" is the Law, as the message of faith in Christ.</p>
+<p><strong>What's debated or unknown.</strong> Whether Zephaniah 3:9–10 originally referred to Gentiles turning to God or to scattered Israelites returning.</p></div></details><details class="sec sec-group sec-voices" id="voices-of-wisdom"><summary><span class="box-date">December 22nd, 2026</span><span class="sec-title">Vo<span class="red-a">i</span>ces of W<span class="red-a">i</span>sdom</span><span class="dive-preview">Thich Nhat Hanh : He taught that every breath can be a song of gratitude. (Paraphrased.) Let the earth rejoice. Gregory of Nyssa : He taught that all creation is a hymn to its Maker. (Paraphrased.) Let the heavens be glad. Viktor Frankl : He wrote of hearing music in the camp and feeling, for a moment, free. ( Man's Se</span></summary><div class="sec-body"><ul><li><strong><a href="https://en.wikipedia.org/wiki/Thich_Nhat_Hanh" target="_blank" rel="noopener">Thich Nhat Hanh</a>:</strong> He taught that every breath can be a song of gratitude. (Paraphrased.) Let the earth rejoice.</li><li><strong><a href="https://en.wikipedia.org/wiki/Gregory_of_Nyssa" target="_blank" rel="noopener">Gregory of Nyssa</a>:</strong> He taught that all creation is a hymn to its Maker. (Paraphrased.) Let the heavens be glad.</li><li><strong><a href="https://en.wikipedia.org/wiki/Viktor_Frankl" target="_blank" rel="noopener">Viktor Frankl</a>:</strong> He wrote of hearing music in the camp and feeling, for a moment, free. (<em>Man's Search for Meaning</em>, paraphrased.) A new song anyway.</li><li><strong><a href="https://en.wikipedia.org/wiki/Kahlil_Gibran" target="_blank" rel="noopener">Kahlil Gibran</a>:</strong> He wrote that the lowly are often the greatest in spirit. (<em>The Prophet</em>, paraphrased.) A people humble and lowly.</li><li><strong><a href="https://en.wikipedia.org/wiki/Tao_Te_Ching" target="_blank" rel="noopener">Tao Te Ching</a>:</strong> It says the sea is king of the hundred streams because it lies below them. (Ch. 66, paraphrased.) The humble remnant.</li><li><strong><a href="https://en.wikipedia.org/wiki/Bhagavad_Gita" target="_blank" rel="noopener">Bhagavad Gita</a>:</strong> Krishna says he is equal to all beings; none is hateful or dear, but those who worship him with devotion are in him. (9:29, paraphrased.) No distinction.</li><li><strong><a href="https://en.wikipedia.org/wiki/Nelson_Mandela" target="_blank" rel="noopener">Nelson Mandela</a>:</strong> He said that a good head and a good heart are always a formidable combination. (Paraphrased.) Believing with the heart, confessing with the lips.</li><li><strong><a href="https://en.wikipedia.org/wiki/Martin_Luther_King_Jr." target="_blank" rel="noopener">Martin Luther King Jr.</a>:</strong> He said that the arc of the moral universe is long, but it bends toward justice. (Paraphrased.) He will judge the peoples with equity.</li><li><strong><a href="https://en.wikipedia.org/wiki/Alan_Watts" target="_blank" rel="noopener">Alan Watts</a>:</strong> He said that we are the universe experiencing itself. (Paraphrased.) Heaven and earth rejoice.</li><li><strong><a href="https://en.wikipedia.org/wiki/Rumi" target="_blank" rel="noopener">Rumi</a>:</strong> He wrote, let the beauty we love be what we do; there are hundreds of ways to kneel and kiss the ground. (Paraphrased.) Worship in holy splendor.</li><li><strong><a href="https://en.wikipedia.org/wiki/Marcus_Aurelius" target="_blank" rel="noopener">Marcus Aurelius</a>:</strong> He wrote that the universe is one living being, and all things work together. (<em>Meditations</em> 4.40, paraphrased.) The whole earth singing.</li><li><strong><a href="https://en.wikipedia.org/wiki/Ram_Dass" target="_blank" rel="noopener">Ram Dass</a>:</strong> He said that we're all just walking each other home. (Paraphrased.) No distinction between peoples.</li><li><strong><a href="https://en.wikipedia.org/wiki/George_Gurdjieff" target="_blank" rel="noopener">Gurdjieff</a>:</strong> He used sacred music to awaken the listener's whole being. (Paraphrased.) A new song.</li><li><strong><a href="https://en.wikipedia.org/wiki/The_Buddha" target="_blank" rel="noopener">Buddha</a>:</strong> He said that the mind is everything; what you think, you become. (<em>Dhammapada</em> 1, paraphrased.) The word is near, in your heart.</li><li><strong><a href="https://en.wikipedia.org/wiki/Desert_Fathers" target="_blank" rel="noopener">Desert Fathers</a>:</strong> Abba Anthony said that a time is coming when people will go mad, and seeing someone sane they will say, you are mad, because you are not like us. (<em>Sayings</em>, paraphrased.) The humble remnant.</li><li><strong><a href="https://en.wikipedia.org/wiki/Joseph_Campbell" target="_blank" rel="noopener">Joseph Campbell</a>:</strong> He wrote that the hero returns to renew the community with what was found. (<em>The Hero with a Thousand Faces</em>, paraphrased.) A new song for the nations.</li><li><strong><a href="https://en.wikipedia.org/wiki/Confucius" target="_blank" rel="noopener">Confucius</a>:</strong> He said that music brings harmony between heaven and earth. (<em>Book of Rites</em>, paraphrased.) Sing to the Lord.</li><li><strong><a href="https://en.wikipedia.org/wiki/Eckhart_Tolle" target="_blank" rel="noopener">Eckhart Tolle</a>:</strong> He teaches that the sacred is not far away but here, now. (<em>The Power of Now</em>, paraphrased.) The word is near you.</li><li><strong>SSJE, Inward/Outward, Pray As You Go, AA, d365, Daily Dharma, Sacred Space, CAC, Nouwen:</strong> Pray As You Go and Sacred Space both pray the Magnificat today, where Mary "is inspired to break into the powerful words"; CAC says "The Christmas story subverts all we believe about power, prestige, and possessions"; SSJE: "Hope is why we persist in trust"; AA puts principles before personalities. The new song is Mary's, and it turns the world upside down.</li></ul></div></details><details class="sec sec-group sec-thread" id="daily-sources"><summary><span class="box-date">December 22nd, 2026</span><span class="sec-title">Newsletter d<span class="red-a">a</span><span class="red-a">i</span>ly bre<span class="red-a">a</span>kdowns</span><span class="dive-preview">1 SSJE "Brother, Give Us a Word": "Hope" (Br. Lain Wilson) "Hope is why we persist in trust, in belief, in faith, despite whatever our eyes may not see" Read &amp; subscribe ↗ 2 Inward/Outward (no new reflection since "A Divine Announcement" by Deborah Sokolove Yakushiji on December 19.) Read &amp; subscribe ↗ 3 Pray As You Go</span></summary><div class="sec-body"><details class="src"><summary><span class="src-n">1</span><span class="src-head"><span class="src-name">SSJE "Brother, Give Us a Word": "Hope"</span><span class="src-meta">(Br. Lain Wilson)</span><span class="src-gist">"Hope is why we persist in trust, in belief, in faith, despite whatever our eyes may not see"</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://www.ssje.org/word/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><div class="src src-flat"><span class="src-n">2</span><div class="src-head"><span class="src-name">Inward/Outward</span> <span class="src-flat-text">(no new reflection since "A Divine Announcement" by Deborah Sokolove Yakushiji on December 19.)</span><a class="wiki-link src-home" href="https://inwardoutward.org/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></div></div><details class="src"><summary><span class="src-n">3</span><span class="src-head"><span class="src-name">Pray As You Go: "My spirit rejoices"</span><span class="src-meta">(Jesuits in Britain)</span><span class="src-gist">Tuesday of the fourth week of Advent, praying with the Magnificat.</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://pray-as-you-go.org/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><details class="src"><summary><span class="src-n">4</span><span class="src-head"><span class="src-name">AA Daily Reflections: "Principles, Not Personalities"</span><span class="src-meta">(summarized in our own words)</span><span class="src-gist">Instead of judging fellow members, we learn to value them by listening, and put the program's principles above anyone's personality.</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://www.aa.org/daily-reflection" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><div class="src src-flat"><span class="src-n">5</span><div class="src-head"><span class="src-name">d365</span> <span class="src-flat-text">(couldn't confirm today; the site still showed Monday's "God Keeps Promises" this morning.)</span><a class="wiki-link src-home" href="https://www.d365.org/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></div></div><div class="src src-flat"><span class="src-n">6</span><div class="src-head"><span class="src-name">Tricycle Daily Dharma</span> <span class="src-flat-text">(couldn't confirm today; the site still showed Monday's "Karmic Wind" this morning.)</span><a class="wiki-link src-home" href="https://tricycle.org/dailydharma/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></div></div><details class="src"><summary><span class="src-n">7</span><span class="src-head"><span class="src-name">Sacred Space: Tuesday 22 December</span><span class="src-meta">(Irish Jesuits)</span><span class="src-gist">On Luke 1:46–56: "Mary is inspired to break into the powerful words of the Magnificat"</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://sacredspace.com/daily-prayer/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><details class="src"><summary><span class="src-n">8</span><span class="src-head"><span class="src-name">Richard Rohr / CAC Daily Meditation: "The Nativity Revelation"</span><span class="src-meta">(Richard Rohr)</span><span class="src-gist">"The Christmas story subverts all we believe about power, prestige, and possessions." Luke puts truth at the margins.</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://cac.org/daily-meditations/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><details class="src"><summary><span class="src-n">9</span><span class="src-head"><span class="src-name">Henri Nouwen Society Daily Meditation</span><span class="src-meta">(couldn't confirm today; the site still showed Monday's "Staying with Jesus" this morning.)</span><span class="src-gist"><strong>Retired (not updating):</strong> Sojourners Verse &amp; Voice (stalled since August; year-ago issues stopped loading November 18). Checked on Mondays.</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://henrinouwen.org/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details></div></details><details class="sec sec-group sec-sources" id="today-s-thread"><summary><span class="box-date">December 22nd, 2026</span><span class="sec-title">The “Wh<span class="red-a">a</span>t would M<span class="red-a">a</span>tthew McCon<span class="red-a">a</span>ughey s<span class="red-a">a</span>y?” sect<span class="red-a">i</span>on</span><span class="dive-preview">Matthew McConaughey : (Imagined, in his voice. He never said this.) "Psalm 96 says sing a new song. Not the old one. A new one. The trees are clapping, the sea's roaring, the fields are dancing. And Paul says the word's already in your mouth, man. Just open it. Alright, alright, alright."</span></summary><div class="sec-body"><ul><li><strong><a href="https://en.wikipedia.org/wiki/Matthew_McConaughey" target="_blank" rel="noopener">Matthew McConaughey</a>:</strong> <em>(Imagined, in his voice. He never said this.)</em> "Psalm 96 says sing a new song. Not the old one. A new one. The trees are clapping, the sea's roaring, the fields are dancing. And Paul says the word's already in your mouth, man. Just open it. Alright, alright, alright."</li></ul></div></details></div>
+  <footer><p class="links"><span class="foot-label">Past days</span> <a href="https://meditarisafari.github.io/archive/" target="_blank" rel="noopener">The archive ↗</a></p><p class="links"><span class="foot-label">Sources</span> <a href="https://www.biblegateway.com/reading-plans/revised-common-lectionary-semicontinuous/2026/12/22" target="_blank" rel="noopener">RCL</a> · <a href="https://www.biblegateway.com/passage/?search=Psalm+96%3BZephaniah+3%3A8-13%3BRomans+10%3A5-13&amp;version=NRSVUE" target="_blank" rel="noopener">RCL texts (NRSVUE)</a> · <a href="https://www.catholicgallery.org/mass-reading/221226/" target="_blank" rel="noopener">Catholic</a> · <a href="https://www.oca.org/readings/daily/2026/12/22" target="_blank" rel="noopener">Orthodox</a> · <a href="https://universalis.com/20261222/lauds.htm" target="_blank" rel="noopener">Divine Office</a> · <a href="https://www.sefaria.org/api/calendars?year=2026&amp;month=12&amp;day=22" target="_blank" rel="noopener">Sefaria calendar</a> · <a href="https://shubhpanchang.com/calendar/2026-12-22" target="_blank" rel="noopener">Panchang</a> · <a href="https://www.watmetta.org/news/Uposatha2026.pdf" target="_blank" rel="noopener">Uposatha</a> · <a href="https://www.moravian.org/the-daily-texts/" target="_blank" rel="noopener">Moravian</a> · <a href="https://www.sikhnet.com/hukam" target="_blank" rel="noopener">Hukamnama</a> · <a href="https://www.ssje.org/2026/12/22/hope-3/" target="_blank" rel="noopener">SSJE</a> · <a href="https://www.prayasyougo.org/" target="_blank" rel="noopener">Pray As You Go</a> · <a href="https://justfortodaymeditations.com/daily-recovery-readings-december-22/" target="_blank" rel="noopener">AA</a> · <a href="https://sacredspace.com/daily-prayer/2026-12-22/" target="_blank" rel="noopener">Sacred Space</a> · <a href="https://cac.org/daily-meditations/the-nativity-revelation/" target="_blank" rel="noopener">CAC</a></p></footer>
+</div>
+<script>
+document.getElementById('open-all').addEventListener('click', () => document.querySelectorAll('details').forEach(d => d.open = true));
+document.getElementById('close-all').addEventListener('click', () => document.querySelectorAll('details').forEach(d => d.open = false));
+// Small Wikipedia photos next to each Voices of Wisdom name, fetched when the page opens (Johnny, 2026-10-04).
+// If Wikipedia can't be reached, the names simply show without photos.
+document.querySelectorAll('.sec-voices li > strong > a[href*="wikipedia.org/wiki/"], .sec-sources li > strong > a[href*="wikipedia.org/wiki/"]').forEach(a => {
+  const title = a.getAttribute('href').split('/wiki/')[1];
+  fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + title)
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      if (!j || !j.thumbnail || !j.thumbnail.source) return;
+      const img = document.createElement('img');
+      img.className = 'vw-thumb'; img.alt = ''; img.loading = 'lazy';
+      img.src = j.thumbnail.source;
+      img.onerror = () => img.remove();
+      a.closest('li').classList.add('has-thumb');
+      a.closest('li').prepend(img);
+    })
+    .catch(() => {});
+});
+</script>
+
+<script data-goatcounter="https://meditarisafari.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>
+(function(){
+  function send(name){ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: name, title: name, event: true}); }
+  document.addEventListener('toggle', function(e){
+    var d = e.target; if (!d.open || d.tagName !== 'DETAILS') return;
+    var t = d.querySelector('summary .sec-title, summary .src-name, summary');
+    send('open: ' + (t ? t.textContent.trim().slice(0, 60) : 'box'));
+  }, true);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    send('link: ' + a.textContent.trim().slice(0, 60));
+  });
+})();
+</script>
+
+</body>
+</html>
