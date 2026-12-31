@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<title>A Deeper Dave</title><meta name="claude:search" content="A daily devotional page with collapsible sections. It gathers the day's Bible readings, a theme and reflection, and short notes from many faith traditions and daily devotional newsletters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Playfair+Display:ital,wght@1,400;1,900&family=Inter:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: one narrow reading column at first light; every tradition folds shut so the morning reads as a list of doors. */
+:root {
+  --bg: #eef1f3;
+  --surface: #f8f9fa;
+  --fg: #1d2530;
+  --muted: #5b6672;
+  --question: #3d5f7c;
+  --rule: #d3d9de;
+  --accent: #8a5a12;
+  --accent-soft: #efe2cc;
+  --mass-bg: #dde6ee;
+  --group-bg: #ebd6b4;
+  --sources-bg: #dbe9d5;
+  --trad-bg: #d3e6dc;
+  --news-bg: #dbe8d2;
+  --mcc-bg: #e6e8cc;
+  --five-bg: #f6ead8;
+  --voices-bg: #d6e4e6;
+  --history-bg: #e4dccd;
+  --panel-bg: #e0e4e1;
+  --warn: #b3261e;
+  --alert-bg: #a8201a;
+  --theme-bg: #d3e0e6;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --label: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171d; --surface: #1a2028; --fg: #e3e7eb; --muted: #9aa4ae; --question: #9fbdd6; --rule: #2c343e;
+    --accent: #e0b062; --accent-soft: #3a2f1f; --mass-bg: #263340; --group-bg: #42331d; --sources-bg: #253a2a; --trad-bg: #22382f; --news-bg: #273a28; --mcc-bg: #34371f; --five-bg: #3a2f22; --voices-bg: #22363a; --history-bg: #3a342a; --panel-bg: #1b2126; --warn: #ff8a80; --alert-bg: #9c1f19; --theme-bg: #22343b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171d; --surface: #1a2028; --fg: #e3e7eb; --muted: #9aa4ae; --question: #9fbdd6; --rule: #2c343e;
+  --accent: #e0b062; --accent-soft: #3a2f1f; --mass-bg: #263340; --group-bg: #42331d; --sources-bg: #253a2a; --trad-bg: #22382f; --news-bg: #273a28; --mcc-bg: #34371f; --five-bg: #3a2f22; --voices-bg: #22363a; --history-bg: #3a342a; --panel-bg: #1b2126; --warn: #ff8a80; --alert-bg: #9c1f19; --theme-bg: #22343b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { font-size: 82%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 13.9px; line-height: 1.6; }
+.wrap { max-width: 40rem; margin: 0 auto; padding-inline: 18px; padding-block: 2.2rem 3rem; display: flex; flex-direction: column; gap: 0.9rem; }
+header { display: flex; flex-direction: column; gap: 0.35rem; padding-bottom: 0.6rem; }
+.kicker { font-family: var(--label); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.45rem, 4.6vw, 1.95rem); line-height: 1.2; margin: 0; text-wrap: balance; }
+.masthead { display: flex; flex-direction: column; gap: 0.35rem; background: var(--accent-soft); padding: 1.1rem 1.1rem 1rem; margin-bottom: 0.3rem; border-radius: 10px 10px 0 0; border-bottom: 6px solid var(--fg); }
+.epigraph { display: flex; flex-direction: column; gap: 0.2rem; padding-bottom: 1rem; margin-bottom: 0.4rem; border-bottom: 3px solid var(--fg); }
+.attrib { font-family: var(--label); font-size: 0.85rem; letter-spacing: 0.06em; color: var(--muted); padding-left: 1rem; }
+.sub-h { font-family: var(--label); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0.6rem 0 0.5rem; }
+.corner-date { font-weight: 700; align-self: flex-end; font-family: var(--label); font-size: 0.78rem; letter-spacing: 0.05em; color: var(--muted); margin-bottom: -0.2rem; }
+.date { color: var(--question); font-size: 1rem; }
+.turn { font-family: var(--display); font-style: italic; font-size: 1.05rem; line-height: 1.45; margin: 0.4rem 0 0; color: var(--accent); text-wrap: balance; }
+.intro { font-family: var(--display); font-style: italic; font-size: 1.18rem; line-height: 1.45; margin: 0.4rem 0 0.2rem; max-width: 34rem; text-wrap: pretty; }
+.tools { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tools button { font-family: var(--label); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; background: none; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; }
+.tools button:hover { color: var(--fg); border-color: var(--muted); }
+details.sec { border-top: 1px solid var(--rule); }
+details.sec > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; padding: 0.95rem 2rem 0.95rem 0; position: relative; }
+details summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: "+"; position: absolute; right: 0.2rem; top: 0.8rem; font-family: var(--label); font-size: 1.35rem; color: var(--accent); transition: transform .2s; }
+details.sec[open] > summary::after { transform: rotate(45deg); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.topline { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.4rem; }
+.topline .disclaimer { margin: 0; }
+.top-brand { font-family: var(--display); font-weight: 700; font-style: italic; font-size: 0.8rem; color: var(--warn); white-space: nowrap; }
+.disclaimer { margin: 0 0 0.4rem; text-align: left; font-family: var(--label); font-size: 0.66rem; font-weight: 600; color: var(--warn); }
+.mass-box { background: var(--mass-bg); border-radius: 8px; padding: 0.9rem 1rem; margin: 0.9rem 0; font-size: 1rem; }
+.mass-summary { display: block; margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 8px; background: var(--alert-bg); color: #fff; font-family: 'Playfair Display', var(--display); font-style: italic; font-weight: 900; font-size: 1.2rem; line-height: 1.3; }
+.mass-refs { display: block; font-family: var(--display); font-style: italic; color: var(--accent); }
+.wiki-link { font-family: var(--label); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 0.05rem 0.5rem; }
+.src-home { align-self: flex-start; margin-top: 0.3rem; display: inline-block; }
+.wiki-link:hover { text-decoration: underline; }
+.mass-refs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0; }
+details.ref { display: inline-block; }
+details.ref > summary { list-style: none; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+details.ref > summary::-webkit-details-marker { display: none; }
+details.ref > summary::after { content: " ▾"; font-style: normal; font-size: 0.8em; }
+details.ref[open] { flex-basis: 100%; }
+details.ref[open] > summary::after { content: " ▴"; }
+.ref-pop { display: block; margin: 0.35rem 0 0.5rem; padding: 0.6rem 0.75rem; border-left: 3px solid var(--alert-bg); background: var(--panel-bg); border-radius: 4px; font-style: normal; color: var(--fg); font-family: var(--body, inherit); }
+.ref-about { display: block; margin-bottom: 0.4rem; }
+.ref-read { font-weight: 600; color: var(--alert-bg) !important; text-decoration: none !important; }
+.ref-sep { white-space: pre; }
+details.ref[open] + .ref-sep { display: none; }
+.mass-refs a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.red-a { color: var(--warn); }
+li.has-thumb { overflow: hidden; }
+img.vw-thumb { float: left; width: 46px; height: 46px; object-fit: cover; object-position: center 20%; border-radius: 50%; margin: 0.15rem 0.6rem 0.3rem 0; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--rule); }
+details.sec.sec-five { border-top: 2px solid var(--fg); padding-top: 0.9rem; margin-bottom: 0.6rem; }
+details.sec.sec-five > summary { padding: 0.9rem 2.6rem 0.9rem 1rem; background: var(--five-bg); border-radius: 8px; }
+details.sec.sec-five > summary .sec-title { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.03em; }
+details.sec.sec-five > .sec-body { background: var(--five-bg); border-radius: 0 0 8px 8px; padding: 0.2rem 1rem 0.8rem; margin-top: -6px; }
+ul.dive-keys { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 1.2em; font-weight: 500; color: #111; margin: 0 0 1.3rem; padding: 1rem 1.1rem 1rem 2.1rem; background: #fff6c9; border-left: 5px solid var(--alert-bg); border-radius: 8px; line-height: 1.5; }
+ul.dive-keys li { margin: 0.4rem 0 0.8rem; }
+ul.dive-keys strong { font-weight: 800; color: var(--alert-bg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) ul.dive-keys { background: #3a3418; color: #fff; } }
+:root[data-theme="dark"] ul.dive-keys { background: #3a3418; color: #fff; }
+.masthead-tag { align-self: flex-start; margin-top: 0.2rem; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 0.95rem; color: var(--fg); }
+.masthead-tag strong { font-weight: 600; }
+.church-tag { display: inline-block; background: var(--alert-bg); color: #fff; border-radius: 6px; padding: 0.15rem 0.6rem; }
+.church-tag strong { font-style: normal; }
+.mass-date { display: block; font-family: 'Playfair Display', var(--display); font-style: italic; font-weight: 400; font-size: 1.1rem; color: var(--muted); margin: -0.15rem 0 0.45rem; }
+.mass-label { display: block; font-family: var(--display); font-weight: 600; font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.35rem; }
+.sec-title { font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+/* Red boxes: clean upright sans in pure white (Johnny, 2026-10-05). */
+.mass-summary, .church-tag, .church-tag * { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-style: normal !important; color: #ffffff !important; }
+.mass-summary { font-weight: 700 !important; font-size: 1.12rem !important; line-height: 1.4 !important; letter-spacing: -0.005em; }
+.church-tag { font-weight: 500; font-size: 0.95rem; }
+.church-tag strong { font-weight: 700; }
+.sec-lead > summary .sec-title { font-family: var(--display); font-weight: 600; font-size: clamp(1.45rem, 4.6vw, 1.95rem); line-height: 1.2; color: var(--fg); text-transform: none; letter-spacing: 0; }
+details.sec.sec-lead > summary { padding: 1.1rem 2.6rem 1.1rem 1rem; background: var(--theme-bg); border-radius: 8px; }
+details.sec.sec-lead > summary::after { right: 1rem; top: 1rem; }
+details.sec.sec-five > summary::after { right: 1rem; top: 0.85rem; }
+details.sec.sec-group > summary { padding: 1.1rem 2.6rem 1.1rem 1rem; background: var(--sources-bg); border-radius: 8px; }
+details.sec.sec-group > summary::after { right: 1rem; top: 1rem; }
+details.sec-group { border-top: none; margin-top: 0.6rem; }
+details.sec-sources, details.sec-thread, details.sec-voices, details.sec-history { margin-top: 1rem; }
+details.sec.sec-group > summary { background: var(--trad-bg); }
+details.sec.sec-thread > summary { background: var(--news-bg); }
+details.sec.sec-sources > summary { background: var(--mcc-bg); }
+details.sec.sec-voices > summary { background: var(--voices-bg); }
+details.sec.sec-history > summary { background: var(--history-bg); }
+.sec-group > summary .sec-title { font-size: 1.25rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.lower-panel { background: var(--panel-bg); border-radius: 12px; padding: 0.4rem 0.8rem 0.8rem; margin-top: 1rem; }
+.group-body { padding-left: 0.9rem; border-left: 2px solid var(--rule); }
+.group-body > details.sec:first-child { border-top: none; }
+.dive-preview { flex-basis: 100%; font-size: 0.95rem; line-height: 1.5; color: var(--muted); max-height: 4.5em; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent); mask-image: linear-gradient(to bottom, #000 25%, transparent); }
+details[open] > summary > .dive-preview { display: none; }
+details.sec-lead > .sec-body { font-size: 0.92em; }
+details.sec-lead { border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); padding: 0.9rem 0; margin-bottom: 0.6rem; }
+.sec-lead > summary .sec-sub { flex-basis: 100%; font-family: var(--display); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+.sec-sub { font-family: var(--label); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.sec-body { padding-bottom: 1.1rem; min-width: 0; }
+.sec-body p { margin: 0 0 0.8rem; }
+.sec-body ul { margin: 0 0 0.8rem; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.sec-theme { background: var(--accent-soft); border-top: none !important; border-radius: 10px; padding-inline: 1rem; }
+.sec-theme > summary { flex-direction: column; align-items: flex-start !important; gap: 0.1rem !important; }
+.sec-label { font-family: var(--label); font-weight: 600; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.sec-theme .sec-title { font-size: 1.5rem; }
+.sub-drop { border-bottom: 1px dashed var(--rule); margin-bottom: 0.4rem; }
+.sub-drop > summary { list-style: none; cursor: pointer; position: relative; padding: 0.4rem 1.6rem 0.5rem 0; margin: 0; }
+.sub-drop > summary::after { content: "+"; position: absolute; right: 0.2rem; top: 0.15rem; font-size: 1.1rem; color: var(--accent); transition: transform .2s; }
+.sub-drop[open] > summary::after { transform: rotate(45deg); }
+.src { border-top: 1px dashed var(--rule); }
+.src:first-of-type { border-top: none; }
+.src > summary, .src-flat { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.8rem 1fr; gap: 0.6rem; padding: 0.7rem 0; }
+.src-flat { cursor: default; }
+.src-n { font-family: var(--label); font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+.src-head { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.src-name { font-weight: 600; }
+.src-meta { font-family: var(--label); font-size: 0.82rem; color: var(--muted); }
+.src-gist, .src-flat-text { color: var(--muted); font-size: 0.97rem; }
+.src[open] .src-gist { color: var(--fg); }
+.src-body { padding: 0 0 0.6rem 2.4rem; }
+a { color: var(--accent); text-underline-offset: 2px; }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem; color: var(--muted); }
+.foot-label { font-family: var(--label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.75rem; margin-right: 0.3rem; }
+.links { overflow-wrap: anywhere; margin: 0; }
+.note { margin: 0; font-style: italic; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Deeper Daive header as a red box with white Inter lettering (live page edit, 2026-10-05). */
+details.sec.sec-lead > summary { background: var(--alert-bg) !important; }
+details.sec.sec-lead > summary .sec-title, details.sec.sec-lead > summary .sec-title .red-a { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 800; color: #ffffff !important; }
+/* On the red Deeper Dave box, red letters would vanish, so its A's and I's show in gold (2026-10-15). */
+details.sec.sec-lead > summary .sec-title .red-a { color: #ffd54f !important; }
+details.sec.sec-lead > summary .dive-preview { color: rgba(255,255,255,0.85); }
+details.sec.sec-lead > summary::after { color: #ffffff; }
+a.mass-summary-link { text-decoration: none !important; }
+a.mass-summary-link:hover { filter: brightness(1.08); }
+.summary-credit { display: block; margin-top: 0.5rem; font-weight: 500; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 2px; }
+.box-date { position: absolute; top: 0.3rem; right: 0.9rem; font-family: 'Inter', system-ui, sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); white-space: nowrap; }
+details.sec-five > summary, details.sec-lead > summary, details.sec-group > summary { padding-top: 1.35rem !important; }
+details.sec-five > summary::after, details.sec-lead > summary::after, details.sec-group > summary::after { top: 1.3rem !important; }
+details.sec.sec-lead > summary .box-date { color: rgba(255,255,255,0.85); }
+.mass-box { position: relative; padding-top: 1.4rem !important; }
+</style>
+<div class="wrap">
+  <header>
+    <div class="topline"><p class="disclaimer">This site and its name are under constant renovation.</p><span class="top-brand">The Meditari Safari</span></div>
+  <div class="masthead">
+      <span class="corner-date">Thursday, December 31, 2026</span>
+      <h1><span class="red-a">A</span> DEEPER D<span class="red-a">A</span>VE</h1>
+      <span class="masthead-tag"><strong>An exploration of human wisdom starting with today's lectionary.</strong></span>
+    </div>
+    <div class="tools"><button type="button" id="open-all">Open all</button><button type="button" id="close-all">Close all</button></div>
+  </header>
+  <div class="mass-box"><span class="box-date">December 31st, 2026</span><span class="mass-refs"><details class="ref"><summary>Psalm 148</summary><div class="ref-pop"><span class="ref-about"><strong>Old Testament</strong>, a psalm calling all creation to praise God.</span><a class="ref-read" href="https://www.biblegateway.com/passage/?search=Psalm+148&amp;version=NRSVUE" target="_blank" rel="noopener">Read the passage ↗</a></div></details><span class="ref-sep"> · </span><details class="ref"><summary>1 Kings 3:5–14</summary><div class="ref-pop"><span class="ref-about"><strong>Old Testament</strong>, the First Book of Kings. Solomon's dream at Gibeon and his prayer for wisdom.</span><a class="ref-read" href="https://www.biblegateway.com/passage/?search=1+Kings+3%3A5-14&amp;version=NRSVUE" target="_blank" rel="noopener">Read the passage ↗</a></div></details><span class="ref-sep"> · </span><details class="ref"><summary>John 8:12–19</summary><div class="ref-pop"><span class="ref-about"><strong>New Testament</strong>, the Gospel of John. Jesus calls himself the light of the world, at the Temple during the Festival of Booths.</span><a class="ref-read" href="https://www.biblegateway.com/passage/?search=John+8%3A12-19&amp;version=NRSVUE" target="_blank" rel="noopener">Read the passage ↗</a></div></details></span><span class="mass-summary">“New Year's Eve: Solomon asks God not for riches but for a listening heart, and Jesus says he is the light of the world.”</span></div><details class="sec sec-five" id="five-minute-version"><summary><span class="box-date">December 31st, 2026</span><span class="sec-title">The f<span class="red-a">i</span>ve-m<span class="red-a">i</span>nute vers<span class="red-a">i</span>on</span></summary><div class="sec-body"><p><strong>The readings:</strong> Solomon is newly king, young and unsure. At Gibeon, God comes to him in a dream with an open offer: ask for whatever you want. Solomon doesn't ask for money, a long life, or victory over his enemies. He says: I'm just a child, I don't know how to lead; give me an understanding mind, a heart that listens, so I can tell right from wrong. God loves the request. Because you asked for this, God says, I'll give you a wise and discerning heart like no one before you, and the riches and honor you didn't ask for too. In John, at the Temple, Jesus says: I am the light of the world. Whoever follows me won't walk in darkness, but will have the light of life.</p>
+<p><strong>What it means:</strong> On the last night of the year, God's question to Solomon is God's question to us: what do you want? The wisest answer is to ask for a heart that can hear, and to walk into the new year following the light.</p>
+<p><strong>Across the traditions:</strong> the same truth, in other words.</p>
+<ul><li><strong>Judaism:</strong> Solomon's request is <em>lev shomea</em>, a "listening heart," the Hebrew of 1 Kings 3:9.</li><li><strong>Islam:</strong> The Qur'an teaches the prayer, my Lord, increase me in knowledge (20:114, paraphrased).</li><li><strong>Buddhism:</strong> The Buddha's last words urged his followers to be a lamp to themselves and work out their freedom with diligence (paraphrased).</li><li><strong>Stoicism:</strong> Marcus Aurelius thanked the gods for teachers who showed him how to tell what matters from what doesn't (<em>Meditations</em> 1, paraphrased).</li></ul>
+<p><strong>Carry it today:</strong> What will you ask God for in the new year?</p></div></details><details class="sec sec-lead" id="today-s-theme-in-christianity"><summary><span class="box-date">December 31st, 2026</span><span class="sec-title"><span class="red-a">A</span> DEEPER D<span class="red-a">A</span>VE</span><span class="dive-preview">Ask: God's open question. A child: Solomon's honesty. A listening heart: His request. More besides: God's generosity. The light: Follow and don't walk in darkness. Yesterday, Wisdom set her table. Today, Solomon asks for her. 1. Ask At Gibeon, God appears to Solomon in a dream by night and says, ask what I should give </span></summary><div class="sec-body"><details class="sub-drop"><summary class="sub-h">Today's readings</summary><div class="sub-drop-body"><ul><li><strong>Protestant (RCL):</strong> Psalm 148 · 1 Kings 3:5–14 · John 8:12–19. At Gibeon God appears to young King Solomon in a dream and says, ask what I should give you. Solomon answers that he is only a little child who doesn't know how to go out or come in, and asks for an understanding mind, a listening heart, to govern God's people and tell good from evil. God is pleased that he didn't ask for long life or riches or the death of his enemies, and gives him a wise and discerning heart, and riches and honor besides. In John, Jesus says, I am the light of the world; whoever follows me will never walk in darkness but will have the light of life. The psalm: "Young men and women alike, old and young together!" (Bible Gateway was rate-limited, so 1 Kings and John are paraphrased.)</li><li><strong>Catholic:</strong> <strong>Seventh day in the Octave of Christmas</strong> (optional memorial of Saint Sylvester I, pope). 1 John 2:18–21 · Psalm 96 ("Let the heavens be glad and the earth rejoice!") · John 1:1–18. Gospel acclamation: "The Word of God became flesh and dwelt among us. To those who accepted him he gave power to become the children of God."</li><li><strong>Episcopal:</strong> (couldn't confirm today; the Episcopal Church has no proper readings for this weekday, and the daily office lectionary wasn't checked.)</li><li><strong>Orthodox:</strong> <strong>Leavetaking of the Nativity</strong>, with Saint Melania the Younger of Rome (439), who gave away a vast fortune to the poor. James 1:19–27 · Mark 11:27–33.</li><li><strong>Divine Office:</strong> Seventh day within the octave of Christmas. The Benedictus antiphon begins: "Suddenly there was with the angel a great throng of the heavenly host, praising God" The Magnificat antiphon begins: "God loved us so much that he sent his own Son in a mortal nature like ours"</li><li><strong>Rosary:</strong> Luminous Mysteries (Thursday); in Christmas many pray the Joyful Mysteries.</li><li><strong>Moravian Watchword:</strong> Deuteronomy 8:6, "Therefore keep the commandments of the LORD your God by walking in his ways and by fearing him." · Doctrinal Text: Matthew 12:50, "For whoever does the will of my Father in heaven is my brother and sister and mother."</li><li>New Year's Eve, the seventh day of Christmas. Tomorrow's RCL readings: New Year's Day: Ecclesiastes 3:1–13 · Psalm 8 · Revelation 21:1–6a · Matthew 25:31–46 (per PC(USA); a time for everything, and all things made new).</li></ul></div></details><h3 class="sub-h">The theme</h3><ul class="dive-keys"><li><strong>Ask:</strong> God's open question.</li><li><strong>A child:</strong> Solomon's honesty.</li><li><strong>A listening heart:</strong> His request.</li><li><strong>More besides:</strong> God's generosity.</li><li><strong>The light:</strong> Follow and don't walk in darkness.</li></ul>
+<p>Yesterday, Wisdom set her table. Today, Solomon asks for her.</p>
+<p><strong>1. Ask</strong></p>
+<p>At Gibeon, God appears to Solomon in a dream by night and says, ask what I should give you (1 Kings 3:5, paraphrased).</p>
+<ul><li><strong>Gibeon:</strong> A high place near Jerusalem, before the Temple was built.</li><li><strong>A dream:</strong> Like Joseph's, God speaks at night.</li></ul>
+<p><strong>2. A Child</strong></p>
+<p>Solomon says he is only a little child who doesn't know how to go out or come in (1 Kings 3:7, paraphrased).</p>
+<ul><li><strong>Humility:</strong> He knows his limits.</li><li><strong>Going out and coming in:</strong> A Hebrew way of saying "how to lead."</li></ul>
+<p><strong>3. A Listening Heart</strong></p>
+<p>He asks for an understanding mind to govern God's people, able to discern between good and evil (1 Kings 3:9, paraphrased).</p>
+<ul><li><strong>Lev shomea:</strong> Literally, "a hearing heart."</li><li><strong>For others:</strong> He asks for wisdom to serve, not to shine.</li></ul>
+<p><strong>4. More Besides</strong></p>
+<p>God gives him a wise and discerning mind, and also the riches and honor he did not ask for (1 Kings 3:12–13, paraphrased).</p>
+<ul><li><strong>Seek first:</strong> Jesus says the same: seek the kingdom, and the rest is added (Matthew 6:33).</li><li><strong>A condition:</strong> God asks him to walk in God's ways (3:14).</li></ul>
+<p><strong>5. The Light</strong></p>
+<p>Jesus says he is the light of the world, and whoever follows him will not walk in darkness but have the light of life (John 8:12, paraphrased).</p><details class="sub-drop sub-christian"><summary class="sub-h">For Christians today</summary><div class="sub-drop-body"><p>New Year's Eve, the seventh day of Christmas.</p>
+<ul><li><strong>Catholic:</strong> Many churches sing the <em>Te Deum</em> tonight in thanks for the year; tomorrow is the Solemnity of Mary, Mother of God, and the World Day of Peace.</li><li><strong>Orthodox:</strong> The Leavetaking of the Nativity closes the Christmas feast on the Revised Julian calendar.</li><li><strong>Methodist:</strong> The Covenant Renewal or Watch Night service, begun by John Wesley in the 1740s, prays the Covenant Prayer: I am no longer my own, but yours.</li><li><strong>African American churches:</strong> Watch Night remembers December 31, 1862, "Freedom's Eve," waiting for the Emancipation Proclamation at midnight.</li></ul>
+<p><strong>Carry it today:</strong> Before midnight, write one sentence asking God for what you most need next year.</p></div></details></div></details><div class="lower-panel"><details class="sec sec-group" id="traditions"><summary><span class="box-date">December 31st, 2026</span><span class="sec-title">How <span class="red-a">i</span>t rel<span class="red-a">a</span>tes to tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on<span class="red-a">a</span>l rel<span class="red-a">i</span>g<span class="red-a">i</span>ons</span><span class="dive-preview">Stoicism What is Stoicism? A philosophy founded by Zeno of Citium around 300 BC in Athens, named for the painted porch ( stoa ) where he taught. Its most famous teachers are Epictetus, born into slavery; Seneca, a Roman statesman; and the emperor Marcus Aurelius. The Stoics taught that we can't control events, only our</span></summary><div class="sec-body group-body"><details class="sec" id="stoicism"><summary><span class="sec-title">Sto<span class="red-a">i</span>c<span class="red-a">i</span>sm</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Stoicism" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><strong>What is Stoicism?</strong> A philosophy founded by Zeno of Citium around 300 BC in Athens, named for the painted porch (<em>stoa</em>) where he taught. Its most famous teachers are Epictetus, born into slavery; Seneca, a Roman statesman; and the emperor Marcus Aurelius. The Stoics taught that we can't control events, only our judgments and choices. Their four virtues are wisdom, courage, justice and self-control.</p>
+<p>Seneca advised reviewing each day at night: what bad habit did I cure today, what fault did I resist, in what way am I better? (<em>On Anger</em> 3.36, paraphrased.) Tonight, try it for the whole year.</p></div></details><details class="sec" id="bah-tradition"><summary><span class="sec-title">B<span class="red-a">a</span>há'í Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Bah%C3%A1%CA%BC%C3%AD_Faith" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through a Bahá'í lens: honor and a new month.</em></p>
+<ul><li><strong>Sharaf:</strong> Today begins the Bahá'í month of <strong>Sharaf</strong>, "Honour," with the Nineteen Day Feast, when communities gather for prayer, consultation and fellowship.</li><li><strong>Wisdom:</strong> Bahá'u'lláh wrote that the essence of wisdom is the fear of God (paraphrased), echoing Proverbs.</li></ul>
+<p>1 Sharaf ("Honour") 183 B.E. (B.E. means "Bahá'í Era," counted from 1844.)</p></div></details><details class="sec" id="hindu-jain-tradition"><summary><span class="sec-title">H<span class="red-a">i</span>ndu &amp; J<span class="red-a">a</span><span class="red-a">i</span>n Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Hinduism" target="_blank" rel="noopener">Hindu wiki ↗</a><a class="wiki-link" href="https://en.wikipedia.org/wiki/Jainism" target="_blank" rel="noopener">Jain wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through Hindu and Jain eyes: discernment.</em></p>
+<ul><li><strong>The Hindu lens:</strong> <em>Viveka</em>, discernment between the real and the unreal, is the first quality a seeker asks for in Vedanta.</li><li><strong>The Jain lens:</strong> Jains practice <em>pratikramana</em>, a regular reflection that reviews one's faults and asks forgiveness.</li></ul>
+<p>Today is <strong>Krishna Ashtami</strong>, the eighth day of the waning moon, until about noon, then <strong>Navami</strong> (India time), with the moon in <strong>Hasta</strong>, then <strong>Chitra</strong> (per Indian calendars; exact Chicago times couldn't be confirmed). Month: <strong>Margashirsha</strong> (Amanta), <strong>Pausha</strong> (Purnimanta). No festivals today.</p>
+<p><strong>What the words mean</strong> (all Sanskrit):</p>
+<ul><li><strong>Viveka:</strong> discernment.</li><li><strong>Buddhi:</strong> the discerning mind.</li><li><strong>Prakasha:</strong> light.</li></ul></div></details><details class="sec" id="sikh-tradition"><summary><span class="sec-title">S<span class="red-a">i</span>kh Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Sikhism" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through a Sikh lens: wisdom and light.</em></p>
+<ul><li><strong>Light:</strong> The Guru Granth Sahib says God's light is in everyone, and by that light all are lit (Ang 663, paraphrased).</li><li><strong>Ardas:</strong> Sikhs close every gathering with <em>Ardas</em>, a prayer asking for <em>mat</em>, a wise mind, and <em>sarbat da bhala</em>, the good of all.</li></ul>
+<p>Hukamnama (the verse drawn each morning from the Guru Granth Sahib at the Golden Temple and read by Sikhs worldwide): Ang 661, Raag Dhanaasree, Guru Nanak Dev Ji: "My soul burns, over and over again." The soul burns until it finds the Name; only God's wisdom cools it (paraphrased).</p></div></details><details class="sec" id="islamic-tradition"><summary><span class="sec-title"><span class="red-a">I</span>sl<span class="red-a">a</span>m<span class="red-a">i</span>c Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Islam" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through an Islamic lens: Sulayman's wisdom.</em></p>
+<ul><li><strong>Sulayman:</strong> The Qur'an honors Solomon, <em>Sulayman</em>, as a prophet-king to whom God gave judgment and knowledge (21:79, paraphrased).</li><li><strong>Light:</strong> God is the light of the heavens and the earth (Surah an-Nur 24:35, paraphrased).</li></ul>
+<p>22 Rajab 1448, counting on from IslamicFinder's date for December 20 (may differ by a day where the moon is sighted locally).</p></div></details><details class="sec" id="jewish-tradition"><summary><span class="sec-title">Jew<span class="red-a">i</span>sh Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Judaism" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through a Jewish lens: a listening heart.</em></p>
+<ul><li><strong>Lev shomea:</strong> Solomon asks for a listening heart; the Shema itself begins, Hear, O Israel.</li><li><strong>Mevarchim:</strong> This Shabbat the new month of Shevat is blessed.</li></ul>
+<p>21 Tevet 5787. Shabbat begins tomorrow evening (Chicago candle-lighting Friday 4:12 PM, havdalah Saturday 5:17 PM, per Hebcal).</p>
+<ul><li><strong>Torah:</strong> This Shabbat's portion is <strong>Shemot</strong> (Exodus 1:1–6:1): slavery in Egypt, the midwives, the birth of Moses and the burning bush. Shabbat Mevarchim for Shevat. All movements read the same portion; many Conservative and Reform congregations read part of it on a triennial cycle.</li><li><strong>Daily prayers:</strong> Regular weekday service, with the Torah read on Thursday morning. Conservative and Reform follow the same.</li><li><strong>Study cycles:</strong> Daf Yomi (one page of Talmud a day, worldwide) Temurah 11 · Tehillim for the 21st of the month: Psalms 104–105 · Rambam: Laws of Vows, ch. 8.</li></ul></div></details><details class="sec" id="buddhist-tradition"><summary><span class="sec-title">Buddh<span class="red-a">i</span>st Tr<span class="red-a">a</span>d<span class="red-a">i</span>t<span class="red-a">i</span>on</span><a class="wiki-link" href="https://en.wikipedia.org/wiki/Buddhism" target="_blank" rel="noopener">Wiki ↗</a></summary><div class="sec-body"><p><em>Today's readings through a Buddhist lens: a lamp.</em></p>
+<ul><li><strong>Be a lamp:</strong> The Buddha told Ananda, be a lamp to yourselves, a refuge to yourselves (<em>Mahaparinibbana Sutta</em>, paraphrased).</li><li><strong>Joya no Kane:</strong> In Japan, temple bells ring 108 times tonight, one for each worldly desire, to begin the new year clean.</li></ul>
+<p>The last uposatha on the Wat Metta 2026 calendar was December 24; the next falls around the start of January (the 2026 calendar doesn't list it).</p></div></details></div></details><details class="sec sec-group sec-history" id="historical-context-what-we-know"><summary><span class="box-date">December 31st, 2026</span><span class="sec-title">H<span class="red-a">i</span>stor<span class="red-a">i</span>c<span class="red-a">a</span>l context: wh<span class="red-a">a</span>t we know</span><span class="dive-preview">The time. Solomon reigned around 970 to 930 BC; 1 Kings was finished during the exile, around 560 BC. John wrote around AD 90 to 100. What scholars broadly agree on. Solomon's reputation for wisdom made him the traditional author of Proverbs, Ecclesiastes and the Song of Songs. What it meant then. John 8 is set at the </span></summary><div class="sec-body"><p><strong>The time.</strong> Solomon reigned around 970 to 930 BC; 1 Kings was finished during the exile, around 560 BC. John wrote around AD 90 to 100.</p>
+<p><strong>What scholars broadly agree on.</strong> Solomon's reputation for wisdom made him the traditional author of Proverbs, Ecclesiastes and the Song of Songs.</p>
+<p><strong>What it meant then.</strong> John 8 is set at the Festival of Booths, when giant lamps lit the Temple courts; Jesus says, I am the light.</p>
+<p><strong>New Year.</strong> January 1 became the civil New Year in Rome in 153 BC; the church long marked it as the feast of Jesus' circumcision and naming.</p>
+<p><strong>What's debated or unknown.</strong> How large and wealthy Solomon's kingdom really was; archaeologists disagree over finds once linked to him.</p></div></details><details class="sec sec-group sec-voices" id="voices-of-wisdom"><summary><span class="box-date">December 31st, 2026</span><span class="sec-title">Vo<span class="red-a">i</span>ces of W<span class="red-a">i</span>sdom</span><span class="dive-preview">Desert Fathers : Abba Joseph said that if you will, you can become all flame. ( Sayings , paraphrased.) The light of the world. Gurdjieff : He taught that a person must first see themselves as they are. (Paraphrased.) Solomon knew he was a child. Buddha : He said, be a lamp unto yourselves; be your own refuge. ( Mahapa</span></summary><div class="sec-body"><ul><li><strong><a href="https://en.wikipedia.org/wiki/Desert_Fathers" target="_blank" rel="noopener">Desert Fathers</a>:</strong> Abba Joseph said that if you will, you can become all flame. (<em>Sayings</em>, paraphrased.) The light of the world.</li><li><strong><a href="https://en.wikipedia.org/wiki/George_Gurdjieff" target="_blank" rel="noopener">Gurdjieff</a>:</strong> He taught that a person must first see themselves as they are. (Paraphrased.) Solomon knew he was a child.</li><li><strong><a href="https://en.wikipedia.org/wiki/The_Buddha" target="_blank" rel="noopener">Buddha</a>:</strong> He said, be a lamp unto yourselves; be your own refuge. (<em>Mahaparinibbana Sutta</em>, paraphrased.) Whoever follows me will have the light of life.</li><li><strong><a href="https://en.wikipedia.org/wiki/Tao_Te_Ching" target="_blank" rel="noopener">Tao Te Ching</a>:</strong> It says the journey of a thousand miles begins with a single step. (Ch. 64, paraphrased.) Tomorrow's first step.</li><li><strong><a href="https://en.wikipedia.org/wiki/Rumi" target="_blank" rel="noopener">Rumi</a>:</strong> He wrote, this is a new day, a new beginning; let the old go. (Paraphrased.) The new year.</li><li><strong><a href="https://en.wikipedia.org/wiki/Martin_Luther_King_Jr." target="_blank" rel="noopener">Martin Luther King Jr.</a>:</strong> He said, take the first step in faith; you don't have to see the whole staircase. (Paraphrased.) Into the new year.</li><li><strong><a href="https://en.wikipedia.org/wiki/Marcus_Aurelius" target="_blank" rel="noopener">Marcus Aurelius</a>:</strong> He wrote, ask yourself at every moment, is this necessary? (<em>Meditations</em> 4.24, paraphrased.) What will you ask for?</li><li><strong><a href="https://en.wikipedia.org/wiki/Nelson_Mandela" target="_blank" rel="noopener">Nelson Mandela</a>:</strong> He said that it always seems impossible until it is done. (Paraphrased.) Solomon's prayer.</li><li><strong><a href="https://en.wikipedia.org/wiki/Joseph_Campbell" target="_blank" rel="noopener">Joseph Campbell</a>:</strong> He said that the threshold is where the old life ends and the new begins. (<em>The Hero with a Thousand Faces</em>, paraphrased.) The year's last night.</li><li><strong><a href="https://en.wikipedia.org/wiki/Ram_Dass" target="_blank" rel="noopener">Ram Dass</a>:</strong> He said, be here now. (<em>Be Here Now</em>, paraphrased.) Tonight.</li><li><strong><a href="https://en.wikipedia.org/wiki/Kahlil_Gibran" target="_blank" rel="noopener">Kahlil Gibran</a>:</strong> He wrote that yesterday is but today's memory, and tomorrow is today's dream. (<em>Sand and Foam</em>, paraphrased.) Year's end.</li><li><strong><a href="https://en.wikipedia.org/wiki/Alan_Watts" target="_blank" rel="noopener">Alan Watts</a>:</strong> He said that tomorrow and plans for tomorrow have no significance unless you are in full contact with today. (Paraphrased.) Be here tonight.</li><li><strong><a href="https://en.wikipedia.org/wiki/Bhagavad_Gita" target="_blank" rel="noopener">Bhagavad Gita</a>:</strong> Krishna says, to those always devoted, I give the yoga of understanding by which they come to me. (10:10, paraphrased.) God gives wisdom.</li><li><strong><a href="https://en.wikipedia.org/wiki/Thich_Nhat_Hanh" target="_blank" rel="noopener">Thich Nhat Hanh</a>:</strong> He wrote that deep listening relieves the suffering of another. (<em>The Art of Communicating</em>, paraphrased.) A listening heart.</li><li><strong><a href="https://en.wikipedia.org/wiki/Confucius" target="_blank" rel="noopener">Confucius</a>:</strong> He said that to know what you know and know what you do not know, that is true knowledge. (<em>Analects</em> 2.17, paraphrased.) I am only a little child.</li><li><strong><a href="https://en.wikipedia.org/wiki/Viktor_Frankl" target="_blank" rel="noopener">Viktor Frankl</a>:</strong> He wrote to live as if you were living already for the second time, and had acted wrongly the first time. (<em>Man's Search for Meaning</em>, paraphrased.) A new year.</li><li><strong><a href="https://en.wikipedia.org/wiki/Gregory_of_Nyssa" target="_blank" rel="noopener">Gregory of Nyssa</a>:</strong> He wrote that the soul is always beginning, going from beginning to beginning without end. (<em>Homilies on the Song of Songs</em>, paraphrased.) Each new year.</li><li><strong><a href="https://en.wikipedia.org/wiki/Eckhart_Tolle" target="_blank" rel="noopener">Eckhart Tolle</a>:</strong> He teaches that wisdom is not a product of thought but of deep listening. (<em>Stillness Speaks</em>, paraphrased.) An understanding mind.</li><li><strong>SSJE, Inward/Outward, Pray As You Go, AA, d365, Daily Dharma, Sacred Space, CAC, Nouwen:</strong> Daily Dharma (Thich Nhat Hanh): "Everyone has to die. But before we die, can we live properly?"; SSJE: "God was pleased to be fully immersed into being human."; Sacred Space: "Creation and incarnation are not different events but the same event, ongoing."; CAC: the whole story flows toward love; AA makes each day of the new year a fresh start. Ask for a heart that listens, and live the next day well.</li></ul></div></details><details class="sec sec-group sec-thread" id="daily-sources"><summary><span class="box-date">December 31st, 2026</span><span class="sec-title">Newsletter d<span class="red-a">a</span><span class="red-a">i</span>ly bre<span class="red-a">a</span>kdowns</span><span class="dive-preview">1 SSJE "Brother, Give Us a Word": "Immersion" (Br. Luke Ditewig) "God was pleased to be fully immersed into being human." Read &amp; subscribe ↗ 2 Inward/Outward (no new reflection today; the latest is "The Power of Blessing," December 26.) Read &amp; subscribe ↗ 3 Pray As You Go (couldn't confirm today; the site still showed </span></summary><div class="sec-body"><details class="src"><summary><span class="src-n">1</span><span class="src-head"><span class="src-name">SSJE "Brother, Give Us a Word": "Immersion"</span><span class="src-meta">(Br. Luke Ditewig)</span><span class="src-gist">"God was pleased to be fully immersed into being human."</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://www.ssje.org/word/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><div class="src src-flat"><span class="src-n">2</span><div class="src-head"><span class="src-name">Inward/Outward</span> <span class="src-flat-text">(no new reflection today; the latest is "The Power of Blessing," December 26.)</span><a class="wiki-link src-home" href="https://inwardoutward.org/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></div></div><div class="src src-flat"><span class="src-n">3</span><div class="src-head"><span class="src-name">Pray As You Go</span> <span class="src-flat-text">(couldn't confirm today; the site still showed Wednesday's "The word of God abides in you" this morning.)</span><a class="wiki-link src-home" href="https://pray-as-you-go.org/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></div></div><div class="src src-flat"><span class="src-n">4</span><div class="src-head"><span class="src-name">AA Daily Reflections</span> <span class="src-flat-text">(summarized in our own words) The new year is a chance to make each day a fresh start, living one day at a time.</span><a class="wiki-link src-home" href="https://www.aa.org/daily-reflection" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></div></div><details class="src"><summary><span class="src-n">5</span><span class="src-head"><span class="src-name">d365: "The Wonders God Has Made"</span><span class="src-meta">(Luis Fernando Juárez Osorto)</span><span class="src-gist">On Psalm 96: "Amid our busy lives, we often forget to pause and appreciate the wonders God has placed before us."</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://www.d365.org/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><details class="src"><summary><span class="src-n">6</span><span class="src-head"><span class="src-name">Tricycle Daily Dharma: "Can We Live Properly?"</span><span class="src-meta">(Thich Nhat Hanh)</span><span class="src-gist">"Everyone has to die. But before we die, can we live properly?"</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://tricycle.org/dailydharma/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><details class="src"><summary><span class="src-n">7</span><span class="src-head"><span class="src-name">Sacred Space: Thursday 31 December</span><span class="src-meta">(Irish Jesuits)</span><span class="src-gist">On John 1:1–18, renewing our commitment for the new year: "Creation and incarnation are not different events but the same event, ongoing."</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://sacredspace.com/daily-prayer/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><details class="src"><summary><span class="src-n">8</span><span class="src-head"><span class="src-name">Richard Rohr / CAC Daily Meditation: "The End of the Story Is Love"</span><span class="src-meta">(Brian McLaren)</span><span class="src-gist">"The whole story flows toward reconciliation, not in human creeds or constitutions, but in love"</span></span></summary><div class="src-body"><p><a class="wiki-link src-home" href="https://cac.org/daily-meditations/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details><details class="src"><summary><span class="src-n">9</span><span class="src-head"><span class="src-name">Henri Nouwen Society Daily Meditation: "God's Imagination"</span><span class="src-gist">"So much of our energy, time, and money goes into maintaining distance from one another." Imagine a year spent on peace instead.</span></span></summary><div class="src-body"><p><strong>Retired (not updating):</strong> Sojourners Verse &amp; Voice (stalled since August; year-ago issues stopped loading November 18). Checked on Mondays.</p><p><a class="wiki-link src-home" href="https://henrinouwen.org/" target="_blank" rel="noopener">Read &amp; subscribe ↗</a></p></div></details></div></details><details class="sec sec-group sec-sources" id="today-s-thread"><summary><span class="box-date">December 31st, 2026</span><span class="sec-title">The “Wh<span class="red-a">a</span>t would M<span class="red-a">a</span>tthew McCon<span class="red-a">a</span>ughey s<span class="red-a">a</span>y?” sect<span class="red-a">i</span>on</span><span class="dive-preview">Matthew McConaughey : (Imagined, in his voice. He never said this.) "God says to Solomon, kid, ask me for anything. And he doesn't say money, he doesn't say fame. He says, give me a heart that listens. Last night of the year. What are you gonna ask for? Ask for the right thing, man. Happy New Year. Alright, alright, al</span></summary><div class="sec-body"><ul><li><strong><a href="https://en.wikipedia.org/wiki/Matthew_McConaughey" target="_blank" rel="noopener">Matthew McConaughey</a>:</strong> <em>(Imagined, in his voice. He never said this.)</em> "God says to Solomon, kid, ask me for anything. And he doesn't say money, he doesn't say fame. He says, give me a heart that listens. Last night of the year. What are you gonna ask for? Ask for the right thing, man. Happy New Year. Alright, alright, alright."</li></ul></div></details></div>
+  <footer><p class="links"><span class="foot-label">Past days</span> <a href="https://meditarisafari.github.io/archive/" target="_blank" rel="noopener">The archive ↗</a></p><p class="links"><span class="foot-label">Sources</span> <a href="https://www.biblegateway.com/reading-plans/revised-common-lectionary-semicontinuous/2026/12/31" target="_blank" rel="noopener">RCL</a> · <a href="https://www.biblegateway.com/passage/?search=1+Kings+3%3A5-14%3BJohn+8%3A12-19&amp;version=NRSVUE" target="_blank" rel="noopener">RCL texts (NRSVUE)</a> · <a href="https://www.catholicgallery.org/mass-reading/311226/" target="_blank" rel="noopener">Catholic</a> · <a href="https://www.oca.org/readings/daily/2026/12/31" target="_blank" rel="noopener">Orthodox</a> · <a href="https://universalis.com/20261231/lauds.htm" target="_blank" rel="noopener">Divine Office</a> · <a href="https://www.hebcal.com/shabbat?geonameid=4887398&amp;M=on" target="_blank" rel="noopener">Hebcal</a> · <a href="https://www.sefaria.org/api/calendars?year=2026&amp;month=12&amp;day=31" target="_blank" rel="noopener">Sefaria calendar</a> · <a href="https://shubhpanchang.com/calendar/2026-12-31" target="_blank" rel="noopener">Panchang</a> · <a href="https://www.watmetta.org/news/Uposatha2026.pdf" target="_blank" rel="noopener">Uposatha</a> · <a href="https://www.moravian.org/the-daily-texts/" target="_blank" rel="noopener">Moravian</a> · <a href="https://www.sikhnet.com/hukam" target="_blank" rel="noopener">Hukamnama</a> · <a href="https://www.ssje.org/2026/12/31/immersion/" target="_blank" rel="noopener">SSJE</a> · <a href="https://inwardoutward.org/the-power-of-blessing-2/" target="_blank" rel="noopener">Inward/Outward</a> · <a href="https://prayasyougo.org" target="_blank" rel="noopener">Pray As You Go</a> · <a href="https://justfortodaymeditations.com/daily-recovery-readings-december-31/" target="_blank" rel="noopener">AA</a> · <a href="https://d365.org/devotions/the-wonders-god-has-made/" target="_blank" rel="noopener">d365</a> · <a href="https://tricycle.org/dailydharma/can-we-live-properly/" target="_blank" rel="noopener">Daily Dharma</a> · <a href="https://sacredspace.com/daily-prayer/2026-12-31/" target="_blank" rel="noopener">Sacred Space</a> · <a href="https://cac.org/daily-meditations/the-end-of-the-story-is-love/" target="_blank" rel="noopener">CAC</a> · <a href="https://www.henrinouwen.org/daily-meditations/df36pr73pcg7cjx-tp5am-fp3sr-jmj2k-8xezm-kwn5p-xz464-pr9ak-38zer" target="_blank" rel="noopener">Nouwen</a></p></footer>
+</div>
+<script>
+document.getElementById('open-all').addEventListener('click', () => document.querySelectorAll('details').forEach(d => d.open = true));
+document.getElementById('close-all').addEventListener('click', () => document.querySelectorAll('details').forEach(d => d.open = false));
+// Small Wikipedia photos next to each Voices of Wisdom name, fetched when the page opens (Johnny, 2026-10-04).
+// If Wikipedia can't be reached, the names simply show without photos.
+document.querySelectorAll('.sec-voices li > strong > a[href*="wikipedia.org/wiki/"], .sec-sources li > strong > a[href*="wikipedia.org/wiki/"]').forEach(a => {
+  const title = a.getAttribute('href').split('/wiki/')[1];
+  fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + title)
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      if (!j || !j.thumbnail || !j.thumbnail.source) return;
+      const img = document.createElement('img');
+      img.className = 'vw-thumb'; img.alt = ''; img.loading = 'lazy';
+      img.src = j.thumbnail.source;
+      img.onerror = () => img.remove();
+      a.closest('li').classList.add('has-thumb');
+      a.closest('li').prepend(img);
+    })
+    .catch(() => {});
+});
+</script>
+
+<script data-goatcounter="https://meditarisafari.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>
+(function(){
+  function send(name){ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: name, title: name, event: true}); }
+  document.addEventListener('toggle', function(e){
+    var d = e.target; if (!d.open || d.tagName !== 'DETAILS') return;
+    var t = d.querySelector('summary .sec-title, summary .src-name, summary');
+    send('open: ' + (t ? t.textContent.trim().slice(0, 60) : 'box'));
+  }, true);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    send('link: ' + a.textContent.trim().slice(0, 60));
+  });
+})();
+</script>
+
+</body>
+</html>
